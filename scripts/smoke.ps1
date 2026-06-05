@@ -10,14 +10,14 @@
       4. Date-change escalation
       5. Risk-flag escalation (guard override)
 
-    Assumes the backend is running on http://localhost:8000 with a
-    populated DB and a working Gemini key. Start it first:
+    Assumes the backend is running on http://127.0.0.1:8001 with a
+    populated DB and a working Groq key. Start it first:
         cd backend
         .\.venv\Scripts\Activate.ps1
-        uvicorn main:app --port 8000
+        uvicorn main:app --port 8001
 
     Then from project root:
-        .\scripts\smoke.ps1
+        .\scripts\smoke.ps1 -BaseUrl "http://127.0.0.1:8001"
 
 .PARAMETER BaseUrl
     Override the backend URL (default http://localhost:8000).
@@ -28,7 +28,7 @@
 
 [CmdletBinding()]
 param(
-    [string]$BaseUrl = "http://localhost:8000",
+    [string]$BaseUrl = "http://127.0.0.1:8001",
     [switch]$SkipCleanup
 )
 

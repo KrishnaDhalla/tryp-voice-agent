@@ -45,3 +45,7 @@ supabase/.temp/
 *.pem
 *.key
 secrets/
+
+# Per-developer Claude agent memory — may contain absolute paths/notes
+.claude/agent-memory/
+**/agent-memory/
